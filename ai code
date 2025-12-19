@@ -1,0 +1,81 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainrot AI - Web Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            padding: 20px;
+        }
+        .chat-box {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        #messages {
+            max-height: 300px;
+            overflow-y: scroll;
+            margin-bottom: 10px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-box">
+        <div id="messages">
+            <p><strong>Brainrot AI:</strong> Hello! Ask me anything about Steal a Brainrot!</p>
+        </div>
+        <input type="text" id="userInput" placeholder="Type your question..." />
+        <button onclick="askQuestion()">Ask</button>
+    </div>
+
+    <script>
+        const responses = {
+            "what is steal a brainrot": ["Steal a Brainrot is a fun game where you collect Brainrots and upgrade them!", "Steal a Brainrot is a Roblox game where you collect characters called Brainrots!"],
+            "who created steal a brainrot": ["Steal a Brainrot was created by **Inimene_10**, a Roblox developer!"],
+            "how do you play steal a brainrot": ["You collect Brainrots, level them up, and get stronger!"],
+            "default": ["Sorry, I don't understand that question."]
+        };
+
+        function askQuestion() {
+            const userInput = document.getElementById("userInput").value.toLowerCase();
+            const response = responses[userInput] ? randomResponse(responses[userInput]) : randomResponse(responses["default"]);
+
+            const messagesDiv = document.getElementById("messages");
+            const userMessage = `<p><strong>You:</strong> ${userInput}</p>`;
+            const aiMessage = `<p><strong>Brainrot AI:</strong> ${response}</p>`;
+
+            messagesDiv.innerHTML += userMessage + aiMessage;
+            document.getElementById("userInput").value = "";
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function randomResponse(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+    </script>
+</body>
+</html>
